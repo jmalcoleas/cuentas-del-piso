@@ -1,0 +1,7 @@
+{
+  "git.branchProtection": ["main"],
+  "git.branchProtectionPrompt": "alwaysCommitToNewBranch",
+  "git.autofetch": true,
+  "files.encoding": "utf8",
+  "files.eol": "\n"
+}

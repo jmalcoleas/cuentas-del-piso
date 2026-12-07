@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuentas del piso</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- Los textos se traducen solos: cada data-i18n es una clave de js/i18n.js -->
+  <header class="cabecera">
+    <h1 data-i18n="titulo">Cuentas del piso</h1>
+    <div class="idiomas">
+      <button type="button" lang="es" data-idioma="es-ES" aria-pressed="true">Español</button>
+      <button type="button" lang="en" data-idioma="en-US" aria-pressed="false">English</button>
+    </div>
+    <nav class="menu">
+      <button type="button" data-ir="gastos" data-i18n="gastos">Gastos</button>
+      <button type="button" data-ir="formulario" data-i18n="anadir">Añadir gasto</button>
+      <button type="button" data-ir="saldos" data-i18n="saldos">Saldos</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="aviso" id="aviso">
+      <span id="aviso-texto" role="status"></span>
+      <button type="button" id="aviso-deshacer" data-i18n="deshacer" hidden>Deshacer</button>
+    </div>
+
+    <section id="vista-gastos">
+      <h2 tabindex="-1" data-i18n="gastos">Gastos</h2>
+      <p id="gastos-total"></p>
+      <ul id="gastos-lista" class="tarjetas"></ul>
+      <button type="button" id="gastos-restablecer" data-i18n="restablecer">Restablecer datos de ejemplo</button>
+    </section>
+
+    <section id="vista-formulario" hidden>
+      <h2 tabindex="-1" data-i18n="anadir">Añadir gasto</h2>
+      <p data-i18n="obligatorios">Todos los campos son obligatorios.</p>
+      <form id="formulario" novalidate>
+        <div class="campo">
+          <label for="concepto" data-i18n="concepto">Concepto</label>
+          <input id="concepto" type="text" maxlength="40" autocomplete="off" aria-describedby="error-concepto">
+          <p class="error" id="error-concepto"></p>
+        </div>
+        <div class="campo">
+          <label for="importe" data-i18n="importe">Importe en euros</label>
+          <p class="ayuda" id="ayuda-importe" data-i18n="ayudaImporte">Ejemplo: 12,50</p>
+          <input id="importe" type="text" inputmode="decimal" autocomplete="off" aria-describedby="ayuda-importe error-importe">
+          <p class="error" id="error-importe"></p>
+        </div>
+        <fieldset class="campo">
+          <legend data-i18n="fecha">Fecha</legend>
+          <div class="fecha">
+            <div><label for="dia" data-i18n="dia">Día</label><select id="dia" aria-describedby="error-fecha"></select></div>
+            <div><label for="mes" data-i18n="mes">Mes</label><select id="mes" aria-describedby="error-fecha"></select></div>
+            <div><label for="anio" data-i18n="anio">Año</label><select id="anio" aria-describedby="error-fecha"></select></div>
+          </div>
+          <p class="error" id="error-fecha"></p>
+        </fieldset>
+        <div class="campo">
+          <label for="pagador" data-i18n="quienPago">Quién pagó</label>
+          <select id="pagador" aria-describedby="error-pagador"></select>
+          <p class="error" id="error-pagador"></p>
+        </div>
+        <button type="submit" class="principal" data-i18n="guardar">Guardar gasto</button>
+        <button type="button" id="formulario-cancelar" data-i18n="cancelar">Cancelar</button>
+      </form>
+    </section>
+
+    <section id="vista-saldos" hidden>
+      <h2 tabindex="-1" data-i18n="saldos">Saldos</h2>
+      <ul id="saldos-lista" class="tarjetas"></ul>
+      <h3 data-i18n="quienPaga">Quién paga a quién</h3>
+      <ul id="saldos-pagos" class="tarjetas"></ul>
+    </section>
+  </main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/avisos.js"></script>
+  <script src="js/vista-gastos.js"></script>
+  <script src="js/vista-formulario.js"></script>
+  <script src="js/vista-saldos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
