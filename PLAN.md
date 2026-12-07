@@ -13,8 +13,8 @@ Dime cuál es mi primera tarea y guíame paso a paso.
 
 Ayudas a un estudiante de un grupo de cuatro. Probablemente no ha leído este documento.
 
-1. Si no sabes qué letra tiene (A, B, C o José María), pregúntasela. Haz solo las issues de esa persona.
-2. Pregunta qué issues tiene ya hechas y sigue por la primera pendiente de su lista (apartado 3). Trabaja en una sola cada vez.
+1. Si no sabes qué letra tiene (A, B, C o José María), pregúntasela. Haz solo las issues y las tareas de esa persona.
+2. Pregunta qué tiene ya hecho y sigue por lo primero que le quede en el apartado 3, por orden de fecha límite. Trabaja en una sola cada vez.
 3. Si no tiene configurado VS Code, empieza por el apartado 4. Da instrucciones cortas, de una en una, diciendo dónde hay que pulsar.
 4. Antes de tocar un archivo, comprueba que está en su rama y no en `main`. El nombre de la rama aparece abajo a la izquierda en VS Code.
 5. Modifica solo los archivos de su issue. Si hace falta cambiar otro, dile que avise al dueño.
@@ -37,19 +37,15 @@ Para llegar a tiempo, la web hace solo esto: añadir un gasto, borrarlo (con «D
 | **Código** | Textos, lista y avisos | Datos y cálculos | Estilos y formulario | Menú, cambio de idioma y saldos |
 | **Pruebas** | Idioma | Tareas y heurísticas | Teclado y WAVE | Integración |
 | **Además** | Montar el vídeo | Bocetos, capturas y juntar la presentación | Capturas de WAVE | GitHub, issues, revisar las *pull requests* y entregar |
-| **Issues** | 3, 7, 12 y 17 | 4, 10 y 13 | 5, 9 y 14 | 1, 6, 8, 11 y 18 |
+| **Issues** | 3, 7 y 12 | 4 y 13 | 5, 9 y 14 | 6 y 8 |
 | **Horas estimadas** | 4,75 | 4,75 | 4,75 | 4,25 |
 
-Las issues 2, 15 y 16 son de los cuatro.
-
-## 3. Issues
+## 3. Issues de la web (en GitHub)
 
 Cada uno trabaja a la hora que pueda: lo que importa es la fecha límite. Son entre una y dos horas al día; el jueves, algo más.
 
 | N.º | Quién | Issue y archivos | Rama | Horas | Límite | Hecho cuando |
 |---|---|---|---|---|---|---|
-| 1 | José María | Montar GitHub y subir el esqueleto | – | 1 | Lun 7, 18:00 | Los tres tienen la invitación, están creadas las 18 issues y `main` está protegida |
-| 2 | Todos | Configurar VS Code y dar el visto bueno al diseño | – | 0,25 | Lun 7, noche | Ha abierto `index.html` desde su carpeta y ha comentado «listo» en la issue |
 | 3 | A | Textos y formatos: `js/i18n.js` | `3-textos` | 1 | Mar 8, noche | 123450 sale como 1.234,50 € y €1,234.50, y están todos los textos del anexo |
 | 4 | B | Datos y cálculos: `js/datos.js` | `4-datos` | 1 | Mar 8, noche | Con los datos de ejemplo, Dani paga 328,27 € a Ana |
 | 5 | C | Estilos: `css/estilos.css` | `5-estilos` | 1,25 | Mar 8, noche | Cumple la guía de estilo y no se corta a 320 px de ancho |
@@ -57,21 +53,28 @@ Cada uno trabaja a la hora que pueda: lo que importa es la fecha límite. Son en
 | 7 | A | Lista de gastos y avisos: `js/vista-gastos.js` y `js/avisos.js` | `7-lista` | 1 | Mié 9, 18:00 | Funcionan la lista, el total, borrar, deshacer y restablecer |
 | 8 | José María | Saldos: `js/vista-saldos.js` | `8-saldos` | 0,75 | Mié 9, 18:00 | Se ven los saldos y los pagos en los dos idiomas |
 | 9 | C | Formulario: `js/vista-formulario.js` | `9-formulario` | 1,25 | Mié 9, 18:00 | Guarda, muestra errores y no pierde datos al cambiar de idioma |
-| 10 | B | Dibujar a mano las tres pantallas y hacer fotos | – | 0,75 | Mar 8, noche | Las fotos están en la carpeta de la presentación |
-| 11 | José María | Revisar las pull requests e integrar | – | 1,25 | Mié 9, 21:00 | Las tres tareas funcionan en los dos idiomas en `main` |
 | 12 | A | Pruebas de idioma: P10 y P11 | – | 0,5 | Jue 10, 15:00 | Filas rellenas con resultados reales |
 | 13 | B | Pruebas de tareas y heurísticas: P1–P6 y P12 | – | 1 | Jue 10, 15:00 | Filas rellenas con resultados reales |
 | 14 | C | Pruebas de teclado y WAVE: P7–P9 | – | 1 | Jue 10, 15:00 | Filas rellenas con resultados reales y capturas de WAVE |
-| 15 | Todos | Hacer las diapositivas | – | 0,25–1,25 | Jue 10, 18:00 | Están en el PowerPoint compartido; B revisa que encajen y lo exporta a PDF |
-| 16 | Todos | Grabar el vídeo | – | 0,5 | Jue 10, 20:00 | Están grabados los ocho cortes |
-| 17 | A | Montar el vídeo | – | 0,75 | Jue 10, noche | Dura menos de 10 minutos y se oye a los cuatro |
-| 18 | José María | Entregar | – | 0,25 | Vie 11, 12:00 | Todo está subido al Campus Virtual y comprobado |
+
+La descripción de cada issue en GitHub detalla todos los pasos. Los números que faltan no se usan.
 
 - Las issues las crea y las asigna José María. Si necesitas una nueva, pídesela.
-- Las issues 3 a 10 se pueden hacer a la vez: cada una toca archivos distintos y el esqueleto trae funciones provisionales. La 7, la 8 y la 9 se pueden programar desde el principio, pero se prueban del todo cuando la 3 y la 4 están en `main`.
-- Las pruebas (12 a 14) empiezan cuando termina la 11, y también se hacen a la vez.
+- Las issues 3 a 9 se pueden hacer a la vez: cada una toca archivos distintos y el esqueleto trae funciones provisionales. La 7, la 8 y la 9 se pueden programar desde el principio, pero se prueban del todo cuando la 3 y la 4 están en `main`.
+- Las pruebas (12 a 14) empiezan cuando las issues 3 a 9 están en `main`, y también se hacen a la vez.
 - Si alguien no llega a una fecha, avisa ese mismo día en el grupo.
 - Si una prueba falla, José María abre una issue nueva para el dueño del archivo. Se corrige antes de grabar.
+
+### Tareas fuera de GitHub
+
+| Tarea | Quién | Horas | Límite |
+|---|---|---|---|
+| Configurar VS Code (apartado 4) y mirar el diseño (apartado 5) | Todos | 0,25 | Lun 7, noche |
+| Dibujar a mano las tres pantallas y subir las fotos a la carpeta compartida | B | 0,75 | Mar 8, noche |
+| Hacer sus diapositivas (apartado 8); B las junta y las exporta a PDF | Todos | 0,25–1,25 | Jue 10, 18:00 |
+| Grabar el vídeo (apartado 8) | Todos | 0,5 | Jue 10, 20:00 |
+| Montar el vídeo: menos de 10 minutos | A | 0,75 | Jue 10, noche |
+| Entregar (apartado 9) | José María | 0,25 | Vie 11, 12:00 |
 
 ## 4. VS Code y GitHub
 
@@ -147,7 +150,7 @@ José María también trabaja en ramas y abre *pull requests*; las suyas las mir
 
 ### Bocetos
 
-Son el modelo para los dibujos a mano de la issue 10.
+Son el modelo para los dibujos a mano.
 
 ![Bocetos de las tres pantallas](docs/bocetos.png)
 
