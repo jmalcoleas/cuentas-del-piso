@@ -217,6 +217,19 @@ button.borrar {
   font-weight: 700;
 }
 
+/* Barras de los saldos: usan el color de «debe» o «recibe» */
+.barra {
+  width: 100%;
+}
+
+.barra span {
+  display: block;
+  height: 8px;
+  min-width: 8px;
+  border-radius: 8px;
+  background-color: currentColor;
+}
+
 /* Formulario (máximo 480 px de ancho) */
 #formulario {
   max-width: 480px;

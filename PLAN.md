@@ -30,19 +30,21 @@ Ayudas a un estudiante de un grupo de cuatro. Probablemente no ha leído este do
 
 Una web para repartir los gastos de un piso de cuatro personas. Se entregan **el código, la presentación y un vídeo** de 10 minutos como máximo.
 
-Para llegar a tiempo, la web hace solo esto: añadir un gasto, borrarlo (con «Deshacer») y ver quién debe a quién, en español e inglés. Todos los gastos se dividen entre los cuatro. **No hay** edición, pagos, diálogos, usuarios ni servidor.
+Para llegar a tiempo, la web hace solo esto: añadir un gasto, borrarlo (con «Deshacer») y ver quién debe a quién, con una barra por persona, en español e inglés. Todos los gastos se dividen entre los cuatro. **No hay** edición, pagos, diálogos, usuarios ni servidor.
 
 | | Persona A | Persona B | Persona C | José María |
 |---|---|---|---|---|
-| **Código** | Textos, lista y avisos | Datos y cálculos | Estilos y formulario | Menú, cambio de idioma y saldos |
+| **Código** | Textos, lista y avisos | Datos y cálculos | Estilos y formulario | Menú, cambio de idioma, saldos y barras |
 | **Pruebas** | Idioma | Tareas y heurísticas | Teclado y WAVE | Integración |
 | **Además** | Montar el vídeo | Bocetos, capturas y juntar la presentación | Capturas de WAVE | GitHub, issues, revisar las *pull requests* y entregar |
-| **Issues** | 3, 7 y 12 | 4 y 13 | 5, 9 y 14 | 6 y 8 |
-| **Horas estimadas** | 4,75 | 4,75 | 4,75 | 4,25 |
+| **Issues** | 3, 7 y 12 | 4 y 13 | 5, 9 y 14 | 6, 8 y 22 |
+| **Horas estimadas** | 4,75 | 4,75 | 4,75 | 5,25 |
 
 ## 3. Issues de la web (en GitHub)
 
 Cada uno trabaja a la hora que pueda: lo que importa es la fecha límite. Son entre una y dos horas al día; el jueves, algo más.
+
+**Estado el lunes 7 a las 17:00.** Hechas: 5, 6, 8 y 9. Por hacer: 3, 4, 7 y 22. Los importes de la 8 se comprueban cuando la 3 y la 4 estén en `main`.
 
 | N.º | Quién | Issue y archivos | Rama | Horas | Límite | Hecho cuando |
 |---|---|---|---|---|---|---|
@@ -53,6 +55,7 @@ Cada uno trabaja a la hora que pueda: lo que importa es la fecha límite. Son en
 | 7 | A | Lista de gastos y avisos: `js/vista-gastos.js` y `js/avisos.js` | `7-lista` | 1 | Mié 9, 18:00 | Funcionan la lista, el total, borrar, deshacer y restablecer |
 | 8 | José María | Saldos: `js/vista-saldos.js` | `8-saldos` | 0,75 | Mié 9, 18:00 | Se ven los saldos y los pagos en los dos idiomas |
 | 9 | C | Formulario: `js/vista-formulario.js` | `9-formulario` | 1,25 | Mié 9, 18:00 | Guarda, muestra errores y no pierde datos al cambiar de idioma |
+| 22 | José María | Barras en los saldos: `js/vista-saldos.js` y `css/estilos.css` | `22-barras` | 1 | Mié 9, 18:00 | La barra del saldo mayor ocupa todo el ancho, las demás son proporcionales y no se corta a 320 px |
 | 12 | A | Pruebas de idioma: P10 y P11 | – | 0,5 | Jue 10, 15:00 | Filas rellenas con resultados reales |
 | 13 | B | Pruebas de tareas y heurísticas: P1–P6 y P12 | – | 1 | Jue 10, 15:00 | Filas rellenas con resultados reales |
 | 14 | C | Pruebas de teclado y WAVE: P7–P9 | – | 1 | Jue 10, 15:00 | Filas rellenas con resultados reales y capturas de WAVE |
@@ -61,7 +64,8 @@ La descripción de cada issue en GitHub detalla todos los pasos. Los números qu
 
 - Las issues las crea y las asigna José María. Si necesitas una nueva, pídesela.
 - Las issues 3 a 9 se pueden hacer a la vez: cada una toca archivos distintos y el esqueleto trae funciones provisionales. La 7, la 8 y la 9 se pueden programar desde el principio, pero se prueban del todo cuando la 3 y la 4 están en `main`.
-- Las pruebas (12 a 14) empiezan cuando las issues 3 a 9 están en `main`, y también se hacen a la vez.
+- La 22 empieza cuando la 8 está en `main`, porque cambia el mismo archivo. Si no está el miércoles a las 18:00, se queda fuera.
+- Las pruebas (12 a 14) empiezan cuando las issues 3 a 9 están en `main`, y la 22 si ha llegado a tiempo. También se hacen a la vez.
 - Si alguien no llega a una fecha, avisa ese mismo día en el grupo.
 - Si una prueba falla, José María abre una issue nueva para el dueño del archivo. Se corrige antes de grabar.
 
@@ -92,14 +96,14 @@ git config --global user.email "el-correo-de-tu-cuenta-de-github"
 4. Pulsar el icono de la cuenta (abajo a la izquierda) e iniciar sesión con GitHub. Si no aparece la opción, VS Code la pedirá al clonar.
 5. Pulsar `Ctrl+Mayús+P`, escribir **Git: Clone**, elegir *Clone from GitHub* y buscar `cuentas-del-piso`. Guardarlo en una carpeta que no esté en OneDrive y pulsar *Open*.
 6. Aceptar la extensión recomendada, **GitHub Pull Requests**.
-7. Abrir `index.html` con doble clic desde el explorador de archivos. Se verá sin estilos: es normal.
+7. Abrir `index.html` con doble clic desde el explorador de archivos. Hasta que esté la issue 3 se verán claves como `anadir` en vez de los textos: es normal.
 
 ### Cada vez que trabajes
 
 **Nunca se trabaja en `main`.** Cada issue se hace en una rama propia, que pasa a `main` cuando José María aprueba la *pull request*.
 
 1. **Actualizar.** Pulsar el nombre de la rama (abajo a la izquierda), elegir `main` y pulsar el botón de sincronizar que está al lado.
-2. **Crear la rama.** Pulsar otra vez el nombre de la rama, elegir *Create new branch* y llamarla con el número y el tema: `3-textos`.
+2. **Crear la rama.** Pulsar otra vez el nombre de la rama, elegir *Create new branch* y llamarla con el número y el tema: `3-textos`. Si el nombre no empieza por el número, la revisión automática no comprueba qué archivos cambias.
 3. **Programar** y guardar con `Ctrl+S`. Probar en el navegador con `F5` y mirar que no haya errores en la consola (`F12`).
 4. **Commit.** En *Source Control* (`Ctrl+Mayús+G`), pulsar `+` solo en tus archivos, escribir qué has hecho y pulsar *Commit*.
 5. **Subir.** Pulsar *Publish Branch*. Si la rama ya estaba subida, *Sync Changes*.
@@ -115,7 +119,7 @@ José María también trabaja en ramas y abre *pull requests*; las suyas las mir
 
 - La revisión automática está en verde. Comprueba que solo cambian los archivos de la issue, que no hay errores y que los cálculos, los formatos y el formulario funcionan.
 - La web se abre sin errores en la consola y se cumple «Hecho cuando».
-- Si está bien: *Files changed → Review changes → Approve*, después *Squash and merge* y *Delete branch*.
+- Si está bien: *Files changed → Submit review → Approve → Submit review*, después *Squash and merge* y *Delete branch*.
 
 ## 5. Diseño
 
@@ -150,7 +154,7 @@ José María también trabaja en ramas y abre *pull requests*; las suyas las mir
 
 ### Bocetos
 
-Son el modelo para los dibujos a mano.
+Son el modelo para los dibujos a mano. La web cambia dos cosas: en el móvil, los botones del menú van uno debajo de otro, y cada saldo llevará una barra (issue 22).
 
 ![Bocetos de las tres pantallas](docs/bocetos.png)
 
@@ -231,6 +235,7 @@ Datos.copia()   Datos.restaurar(copia)   Datos.restablecer()
 
 - `index.html` y `app.js`: menú, cambio de pantalla y cambio de idioma. Ya funcionan; hay que repasarlos, probarlos con el teclado y saber explicarlos.
 - `vista-saldos.js`: rellena `#saldos-lista` con `<li class="tarjeta">`: nombre y `<strong class="debe">` o `<strong class="recibe">`. En `#saldos-pagos`, un `<li class="tarjeta">` por pago. Si no hay pagos, muestra `sinDeudas`. Los nombres salen de `Datos.personas()` y los importes, de `I18n.dinero()`. `mostrar()` y `traducir()` hacen lo mismo: volver a dibujar.
+- Barras (issue 22): debajo de cada persona, una barra proporcional a su saldo sin signo, con el color de «Debe» o «Recibe». La del saldo mayor ocupa todo el ancho; si el saldo es 0, no hay barra. Lleva `aria-hidden="true"`, porque el texto ya da el importe. Los estilos van en `estilos.css`; José María avisa a C.
 
 ## 7. Pruebas
 
@@ -286,7 +291,7 @@ La tabla de pruebas va con sus seis columnas. Si no se lee, se parte en dos diap
 - **A, inicio:** en un piso cada uno paga cosas distintas y nadie sabe quién debe a quién. Los perfiles de Lucía y Tom son ficticios.
 - **B, diseño:** ocho requisitos y tres tareas. En los bocetos, el menú no cambia de sitio y cada gasto va en su tarjeta, por proximidad y región común.
 - **C, estilo:** pocos colores, sin combinar rojo y verde, contraste de más de 4,5:1 y ningún dato que dependa solo del color.
-- **José María, desarrollo:** una rama por issue, un dueño por archivo y todo revisado antes de llegar a `main`. La IA preparó una propuesta de diseño, que el grupo revisó, y ayudó a programar. Contar un fallo real que hubo que corregir.
+- **José María, desarrollo:** una rama por issue (salvo la 5 y la 9, que fueron juntas), un responsable por archivo y todo revisado antes de llegar a `main`. La IA preparó una propuesta de diseño, que el grupo revisó, y ayudó a programar. Contar un fallo real que hubo que corregir: al guardar el formulario vacío, Concepto e Importe no se ponían en rojo; se vio al revisar la *pull request* #21.
 - **A, cierre:** cuántas pruebas pasaron a la primera y qué se corrigió. Limitaciones: los datos se guardan en un solo navegador y no se ha probado con usuarios reales.
 
 **Grabación:** reunión de Teams con las cuatro cámaras encendidas; comparte pantalla quien habla. Se graba en ocho cortes, uno por fila. Si alguien no puede a esa hora, graba su parte antes, con cámara y pantalla.
