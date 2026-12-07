@@ -1,4 +1,3 @@
-// Responsable: José María (issue 6). Menú y cambio de idioma.
 const App = {
   vistas: { gastos: VistaGastos, formulario: VistaFormulario, saldos: VistaSaldos },
 
@@ -29,7 +28,25 @@ const App = {
     Avisos.traducir();
   },
 
+  // Pone el modo claro u oscuro. Los colores de cada uno están en estilos.css.
+  ponerTema(oscuro) {
+    document.documentElement.dataset.tema = oscuro ? "oscuro" : "claro";
+    document.getElementById("tema").setAttribute("aria-checked", String(oscuro));
+  },
+
+  // Al abrir, usa lo último que eligió el usuario. Si nunca eligió, lo que tenga su dispositivo.
+  iniciarTema() {
+    let guardado = null;
+    try { guardado = localStorage.getItem("ipm-tema"); } catch (error) { /* sin localStorage */ }
+    App.ponerTema(guardado ? guardado === "oscuro" : matchMedia("(prefers-color-scheme: dark)").matches);
+    document.getElementById("tema").addEventListener("click", () => {
+      App.ponerTema(document.documentElement.dataset.tema !== "oscuro");
+      try { localStorage.setItem("ipm-tema", document.documentElement.dataset.tema); } catch (error) { /* se ignora */ }
+    });
+  },
+
   iniciar() {
+    App.iniciarTema();
     document.querySelectorAll("[data-ir]").forEach((boton) =>
       boton.addEventListener("click", () => { Avisos.ocultar(); App.ir(boton.dataset.ir); }));
     document.querySelectorAll("[data-idioma]").forEach((boton) =>

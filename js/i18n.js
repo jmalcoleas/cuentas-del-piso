@@ -7,6 +7,7 @@ const I18n = (() => {
   const TEXTOS = {
     "es-ES": {
       titulo: "Cuentas del piso",
+      modoOscuro: "Modo oscuro",
       gastos: "Gastos",
       saldos: "Saldos",
       anadir: "Añadir gasto",
@@ -47,6 +48,7 @@ const I18n = (() => {
     },
     "en-US": {
       titulo: "Apartment Expenses",
+      modoOscuro: "Dark mode",
       gastos: "Expenses",
       saldos: "Balances",
       anadir: "Add expense",
