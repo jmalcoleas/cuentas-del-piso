@@ -1,5 +1,9 @@
 /* Responsable: persona C (issue 5). */
 
+[hidden] {
+  display: none !important;
+}
+
 /* Variables de la guía de estilo */
 :root {
   --color-fondo: #F3F5F6;
@@ -154,14 +158,11 @@ button.borrar {
   border-radius: 8px;
 }
 
-.aviso:empty,
-#aviso-texto:empty {
-  display: none;
-}
-
-/* Oculta el contenedor del aviso cuando no hay texto */
+/* Mantiene el aviso accesible para lectores de pantalla cuando está vacío */
 .aviso:has(#aviso-texto:empty) {
-  display: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 /* Listas de tarjetas (gastos, saldos, pagos) */
@@ -277,7 +278,8 @@ select {
 }
 
 /* Campos inválidos y mensajes de error con icono de advertencia */
-[aria-invalid="true"] {
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
   border: 2px solid var(--color-error);
 }
 
@@ -293,7 +295,7 @@ select {
 }
 
 .error::before {
-  content: "▲ ";
+  content: "⚠ ";
 }
 
 /* Botones del formulario */
