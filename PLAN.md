@@ -30,21 +30,21 @@ Ayudas a un estudiante de un grupo de cuatro. Probablemente no ha leído este do
 
 Una web para repartir los gastos de un piso de cuatro personas. Se entregan **el código, la presentación y un vídeo** de 10 minutos como máximo.
 
-Para llegar a tiempo, la web hace solo esto: añadir un gasto, borrarlo (con «Deshacer») y ver quién debe a quién, con una barra por persona, en español e inglés. Todos los gastos se dividen entre los cuatro. **No hay** edición, pagos, diálogos, usuarios ni servidor.
+Para llegar a tiempo, la web hace solo esto: añadir un gasto, borrarlo (con «Deshacer») y ver quién debe a quién, con una barra por persona, en español e inglés y en modo claro u oscuro. Todos los gastos se dividen entre los cuatro. **No hay** edición, pagos, diálogos, usuarios ni servidor.
 
 | | Persona A | Persona B | Persona C | José María |
 |---|---|---|---|---|
-| **Código** | Textos, lista y avisos | Datos y cálculos | Estilos y formulario | Menú, cambio de idioma, saldos y barras |
+| **Código** | Textos, lista y avisos | Datos y cálculos | Estilos y formulario | Menú, cambio de idioma, saldos, barras y modo oscuro |
 | **Pruebas** | Idioma | Tareas y heurísticas | Teclado y WAVE | Integración |
 | **Además** | Montar el vídeo | Bocetos, capturas y juntar la presentación | Capturas de WAVE | GitHub, issues, revisar las *pull requests* y entregar |
-| **Issues** | 3, 7 y 12 | 4 y 13 | 5, 9 y 14 | 6, 8 y 22 |
-| **Horas estimadas** | 4,75 | 4,75 | 4,75 | 5,25 |
+| **Issues** | 3, 7 y 12 | 4 y 13 | 5, 9 y 14 | 6, 8, 22 y 26 |
+| **Horas estimadas** | 4,75 | 4,75 | 4,75 | 5,75 |
 
 ## 3. Issues de la web (en GitHub)
 
 Cada uno trabaja a la hora que pueda: lo que importa es la fecha límite. Son entre una y dos horas al día; el jueves, algo más.
 
-**Estado el lunes 7 a las 17:00.** Hechas: 5, 6, 8 y 9. Por hacer: 3, 4, 7 y 22. Los importes de la 8 se comprueban cuando la 3 y la 4 estén en `main`.
+**Estado el lunes 7 a las 18:15.** Hechas: 3, 5, 6, 7, 8, 9, 22 y 26. Por hacer: la 4 y, cuando esté en `main`, las pruebas (12, 13 y 14). Hasta entonces la web no guarda ni borra gastos, y los saldos son provisionales.
 
 | N.º | Quién | Issue y archivos | Rama | Horas | Límite | Hecho cuando |
 |---|---|---|---|---|---|---|
@@ -56,6 +56,7 @@ Cada uno trabaja a la hora que pueda: lo que importa es la fecha límite. Son en
 | 8 | José María | Saldos: `js/vista-saldos.js` | `8-saldos` | 0,75 | Mié 9, 18:00 | Se ven los saldos y los pagos en los dos idiomas |
 | 9 | C | Formulario: `js/vista-formulario.js` | `9-formulario` | 1,25 | Mié 9, 18:00 | Guarda, muestra errores y no pierde datos al cambiar de idioma |
 | 22 | José María | Barras en los saldos: `js/vista-saldos.js` y `css/estilos.css` | `22-barras` | 1 | Mié 9, 18:00 | La barra del saldo mayor ocupa todo el ancho, las demás son proporcionales y no se corta a 320 px |
+| 26 | José María | Modo oscuro: `index.html`, `js/app.js`, `css/estilos.css` y `js/i18n.js` | `26-modo-oscuro` | 0,5 | Mié 9, 18:00 | Se cambia con ratón y teclado, se recuerda al volver a abrir y el texto se lee bien en los dos modos |
 | 12 | A | Pruebas de idioma: P10 y P11 | – | 0,5 | Jue 10, 15:00 | Filas rellenas con resultados reales |
 | 13 | B | Pruebas de tareas y heurísticas: P1–P6 y P12 | – | 1 | Jue 10, 15:00 | Filas rellenas con resultados reales |
 | 14 | C | Pruebas de teclado y WAVE: P7–P9 | – | 1 | Jue 10, 15:00 | Filas rellenas con resultados reales y capturas de WAVE |
@@ -63,9 +64,8 @@ Cada uno trabaja a la hora que pueda: lo que importa es la fecha límite. Son en
 La descripción de cada issue en GitHub detalla todos los pasos. Los números que faltan no se usan.
 
 - Las issues las crea y las asigna José María. Si necesitas una nueva, pídesela.
-- Las issues 3 a 9 se pueden hacer a la vez: cada una toca archivos distintos y el esqueleto trae funciones provisionales. La 7, la 8 y la 9 se pueden programar desde el principio, pero se prueban del todo cuando la 3 y la 4 están en `main`.
-- La 22 empieza cuando la 8 está en `main`, porque cambia el mismo archivo. Si no está el miércoles a las 18:00, se queda fuera.
-- Las pruebas (12 a 14) empiezan cuando las issues 3 a 9 están en `main`, y la 22 si ha llegado a tiempo. También se hacen a la vez.
+- La 4 es la única de código que queda. Solo cambia `js/datos.js`, así que no choca con nada.
+- Las pruebas (12 a 14) empiezan cuando la 4 está en `main`. Se hacen a la vez.
 - Si alguien no llega a una fecha, avisa ese mismo día en el grupo.
 - Si una prueba falla, José María abre una issue nueva para el dueño del archivo. Se corrige antes de grabar.
 
@@ -96,7 +96,7 @@ git config --global user.email "el-correo-de-tu-cuenta-de-github"
 4. Pulsar el icono de la cuenta (abajo a la izquierda) e iniciar sesión con GitHub. Si no aparece la opción, VS Code la pedirá al clonar.
 5. Pulsar `Ctrl+Mayús+P`, escribir **Git: Clone**, elegir *Clone from GitHub* y buscar `cuentas-del-piso`. Guardarlo en una carpeta que no esté en OneDrive y pulsar *Open*.
 6. Aceptar la extensión recomendada, **GitHub Pull Requests**.
-7. Abrir `index.html` con doble clic desde el explorador de archivos. Hasta que esté la issue 3 se verán claves como `anadir` en vez de los textos: es normal.
+7. Abrir `index.html` con doble clic desde el explorador de archivos. Hasta que esté la issue 4 no se guardan ni se borran gastos: es normal.
 
 ### Cada vez que trabajes
 
@@ -146,6 +146,8 @@ José María también trabaja en ramas y abre *pull requests*; las suyas las mir
 | R7 | Poder usarse solo con teclado y tener un contraste mínimo de 4,5:1 |
 | R8 | Cambiar entre español e inglés sin perder lo escrito |
 
+Las barras de los saldos y el modo oscuro son mejoras añadidas durante el desarrollo, no requisitos.
+
 | Tarea | Resultado esperado |
 |---|---|
 | T1. Añadir un gasto | Aparece en la lista con un aviso, y cambian el total y los saldos |
@@ -154,27 +156,30 @@ José María también trabaja en ramas y abre *pull requests*; las suyas las mir
 
 ### Bocetos
 
-Son el modelo para los dibujos a mano. La web cambia dos cosas: en el móvil, los botones del menú van uno debajo de otro, y cada saldo llevará una barra (issue 22).
+Son el modelo para los dibujos a mano. La web cambia tres cosas: en el móvil, los botones del menú van uno debajo de otro; cada saldo lleva una barra (issue 22), y junto a los idiomas hay un interruptor de modo oscuro (issue 26).
 
 ![Bocetos de las tres pantallas](docs/bocetos.png)
 
 ### Guía de estilo
 
+La imagen muestra el modo claro. Los colores del oscuro están en la tabla.
+
 ![Colores, letra, botones y campos](docs/guia-estilo.png)
 
 | Elemento | Norma |
 |---|---|
-| Colores | Fondo #F3F5F6, tarjetas #FFFFFF, texto #1F2933, secundario #52606D, principal #0B5563, «debe» y foco #8A4B00, error y borrar #B3261E, bordes #6B7780 |
+| Colores, modo claro | Fondo #F3F5F6, tarjetas #FFFFFF, texto #1F2933, secundario #52606D, principal #0B5563, «debe» y foco #8A4B00, error y borrar #B3261E, bordes #6B7780 |
+| Colores, modo oscuro | Fondo #12181D, tarjetas #1C252C, texto #EEF2F5, secundario #B4C0CA, principal #7CCBDA, «debe» y foco #F2B56B, error y borrar #FFA198, bordes #84929E |
 | Letra | `system-ui, "Segoe UI", Roboto, Arial, sans-serif`; texto 16 px, título 28 px, secciones 22 px, ayudas 14 px; interlineado 1,5 |
 | Medidas | Botones y campos de 48 px de alto, esquinas de 8 px, espacios múltiplos de 8; formulario hasta 480 px y página hasta 960 px |
-| Foco | `outline` de 3 px en #8A4B00, separado 2 px, en todos los controles |
+| Foco | `outline` de 3 px en el color de «debe» y foco, separado 2 px, en todos los controles |
 | Señales | Nunca solo color: los saldos dicen «Debe» o «Recibe», y los errores llevan ⚠ y texto |
 
 ## 6. Qué hace cada archivo
 
 Los importes van siempre en **céntimos enteros** y las fechas, como `2026-12-05`. `index.html` y `js/app.js` ya funcionan; son de José María. Todas las vistas tienen `iniciar()`, `mostrar()` y `traducir()`, y las llama `app.js`. Lo que escribe el usuario se pinta con `textContent`, nunca con `innerHTML`.
 
-**Para no chocar con los demás:** cada archivo JavaScript declara fuera de todo **un solo nombre**, el de su objeto (`I18n`, `Datos`, `Avisos`…). Las constantes y funciones auxiliares van dentro, así: `const Datos = (() => { /* auxiliares */ return { /* funciones acordadas */ }; })();`. En `localStorage` se usan las claves `ipm-idioma` (A) e `ipm-gastos` (B).
+**Para no chocar con los demás:** cada archivo JavaScript declara fuera de todo **un solo nombre**, el de su objeto (`I18n`, `Datos`, `Avisos`…). Las constantes y funciones auxiliares van dentro, así: `const Datos = (() => { /* auxiliares */ return { /* funciones acordadas */ }; })();`. En `localStorage` se usan las claves `ipm-idioma` (A), `ipm-gastos` (B) e `ipm-tema` (José María).
 
 ### Persona A
 
@@ -236,6 +241,7 @@ Datos.copia()   Datos.restaurar(copia)   Datos.restablecer()
 - `index.html` y `app.js`: menú, cambio de pantalla y cambio de idioma. Ya funcionan; hay que repasarlos, probarlos con el teclado y saber explicarlos.
 - `vista-saldos.js`: rellena `#saldos-lista` con `<li class="tarjeta">`: nombre y `<strong class="debe">` o `<strong class="recibe">`. En `#saldos-pagos`, un `<li class="tarjeta">` por pago. Si no hay pagos, muestra `sinDeudas`. Los nombres salen de `Datos.personas()` y los importes, de `I18n.dinero()`. `mostrar()` y `traducir()` hacen lo mismo: volver a dibujar.
 - Barras (issue 22): debajo de cada persona, una barra proporcional a su saldo sin signo, con el color de «Debe» o «Recibe». La del saldo mayor ocupa todo el ancho; si el saldo es 0, no hay barra. Lleva `aria-hidden="true"`, porque el texto ya da el importe. Los estilos van en `estilos.css`; José María avisa a C.
+- Modo oscuro (issue 26): el botón `#tema` es un interruptor (`role="switch"`). `App.ponerTema()` escribe `data-tema` en `<html>`, y `estilos.css` cambia los valores de los colores sin cambiar sus nombres. La primera vez usa la preferencia del dispositivo; después, lo último que eligió el usuario. También toca `estilos.css` (C) e `i18n.js` (A): José María les avisa.
 
 ## 7. Pruebas
 
@@ -252,8 +258,8 @@ Cada uno rellena sus filas **en su diapositiva**, no en este archivo: B en la 8,
 | P5. R6 | Guardar sin importe | Error junto al campo; lo demás no se borra | | | |
 | P6. R6 | Elegir 31 de febrero y guardar | Error de fecha; no se guarda | | | |
 | P7. R7 | Hacer T1 solo con el teclado | Se completa y el foco siempre se ve | | | |
-| P8. R7 | WAVE en la pantalla Gastos | 0 errores, también de contraste | | | |
-| P9. R7 | WAVE en el formulario con errores visibles | 0 errores, también de contraste | | | |
+| P8. R7 | WAVE en la pantalla Gastos, en modo claro y en oscuro | 0 errores, también de contraste | | | |
+| P9. R7 | WAVE en el formulario con errores visibles, en modo claro y en oscuro | 0 errores, también de contraste | | | |
 | P10. R8 | Escribir «Cena» y 12,50, elegir diciembre y pasar a inglés | Textos en inglés, 12.50, December y datos conservados | | | |
 | P11. R8 | Con un error visible, pasar a inglés; después, abrir la lista | Error traducido; el alquiler sale como €1,234.50 | | | |
 | P12. Usabilidad | Revisar la web con tres heurísticas | Ningún problema grave sin corregir | | | |
@@ -270,7 +276,7 @@ La presentación es un PowerPoint compartido en OneDrive. El vídeo dura unos 8 
 |---|---|---|---|
 | 0:00–1:00 | A | Problema, usuarios y contexto | Diapositivas 1–2 |
 | 1:00–2:00 | B | Requisitos, tareas y bocetos | Diapositivas 3–4 |
-| 2:00–3:00 | C | Guía de estilo | Diapositiva 5 |
+| 2:00–3:00 | C | Guía de estilo, con el modo claro y el oscuro | Diapositiva 5 |
 | 3:00–4:15 | José María | GitHub, reparto y uso de la IA | Diapositiva 6 |
 | 4:15–5:15 | B | Demostración: añadir, ver saldos, borrar y deshacer | Web y diapositiva 8 |
 | 5:15–6:30 | C | Añadir un gasto sin ratón, provocar un error y pasar WAVE | Web y diapositiva 9 |
@@ -309,6 +315,7 @@ Donde hay varias claves separadas por « · », los textos van en el mismo orden
 | Clave | Español | Inglés |
 |---|---|---|
 | titulo | Cuentas del piso | Apartment Expenses |
+| modoOscuro | Modo oscuro | Dark mode |
 | gastos · saldos | Gastos · Saldos | Expenses · Balances |
 | anadir | Añadir gasto | Add expense |
 | numGastos1 · numGastos | 1 gasto · {n} gastos | 1 expense · {n} expenses |
