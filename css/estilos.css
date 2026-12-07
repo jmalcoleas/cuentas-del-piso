@@ -16,6 +16,19 @@
   --color-borde: #6B7780;
 }
 
+/* Modo oscuro: los mismos nombres de color con otros valores */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --color-fondo: #12181D;
+  --color-superficie: #1C252C;
+  --color-texto: #EEF2F5;
+  --color-secundario: #B4C0CA;
+  --color-principal: #7CCBDA;
+  --color-debe-foco: #F2B56B;
+  --color-error: #FFA198;
+  --color-borde: #84929E;
+}
+
 /* Base y tipografía */
 *,
 *::before,
@@ -82,6 +95,7 @@ h3 {
 
 .idiomas {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -102,6 +116,27 @@ h3 {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* Interruptor del modo oscuro: un carril con una bola que se mueve */
+#tema {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#tema::before {
+  content: "";
+  width: 40px;
+  height: 24px;
+  border: 2px solid var(--color-borde);
+  border-radius: 12px;
+  background: radial-gradient(circle at 10px 50%, var(--color-borde) 7px, transparent 8px);
+}
+
+#tema[aria-checked="true"]::before {
+  border-color: var(--color-principal);
+  background: radial-gradient(circle at 26px 50%, var(--color-principal) 7px, transparent 8px);
 }
 
 .menu {
