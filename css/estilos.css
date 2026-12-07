@@ -271,6 +271,12 @@ select {
   flex: 1 1 88px;
 }
 
+
+/* El mes necesita más ancho para que no se corte en el móvil */
+.fecha > div:nth-child(2) {
+  flex: 2 1 128px;
+}
+
 .fecha label {
   font-weight: 400;
   font-size: 14px;
