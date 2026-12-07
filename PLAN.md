@@ -52,7 +52,7 @@ La descripción de cada issue en GitHub detalla todos los pasos. Los números qu
 | Tarea | Quién | Horas | Límite |
 |---|---|---|---|
 | Configurar VS Code (apartado 3) y mirar el diseño (apartado 4) | Todos | 0,25 | Lun 7, noche |
-| Dibujar a mano las tres pantallas y subir las fotos a la carpeta compartida | Mario | 0,75 | Mar 8, noche |
+| Hacer el boceto de las tres pantallas en Paint, PowerPoint o similar, anotar qué cambiaríais y subirlo a la carpeta compartida | Mario | 0,75 | Mar 8, noche |
 | Hacer sus diapositivas (apartado 7); Mario las junta y las exporta a PDF | Todos | 0,25–1,25 | Jue 10, 18:00 |
 | Grabar el vídeo (apartado 7) | Todos | 0,5 | Jue 10, 20:00 |
 | Montar el vídeo: menos de 10 minutos | Sergio | 0,75 | Jue 10, noche |
@@ -134,7 +134,7 @@ Las barras de los saldos y el modo oscuro son mejoras añadidas durante el desar
 
 ### Bocetos
 
-Son el modelo para los dibujos a mano. La web cambia tres cosas: en el móvil, los botones del menú van uno debajo de otro; cada saldo lleva una barra (issue 22), y junto a los idiomas hay un interruptor de modo oscuro (issue 26).
+Esta es la propuesta de la IA. El grupo la revisa y hace la suya en Paint, PowerPoint o similar. La web cambia tres cosas: en el móvil, los botones del menú van uno debajo de otro; cada saldo lleva una barra (issue 22), y junto a los idiomas hay un interruptor de modo oscuro (issue 26).
 
 ![Bocetos de las tres pantallas](docs/bocetos.png)
 
@@ -231,7 +231,7 @@ Cada uno rellena sus filas **en su diapositiva**, no en este archivo: Mario en l
 
 | Tarea o requisito | Pasos | Resultado esperado | Resultado observado | ¿Pasa? | Corrección aplicada |
 |---|---|---|---|---|---|
-| P1. T1 (R1, R2) | Añadir «Cena», 12,50 €, paga Dani | Total 1.325,60 €; Dani paga 318,89 € | | | |
+| P1. T1 (R1, R2) | Añadir «Cena», 12,50 €, paga Dani | Sale la primera de la lista; total 1.325,60 €; Dani paga 318,89 € | | | |
 | P2. T2 (R3) | Borrar Compra y deshacer | Total 1.264,50 €; después, 1.313,10 € | | | |
 | P3. T3 (R4) | Abrir Saldos | Pagan a Ana: Dani 328,27 €, Carla 298,27 € y Bruno 279,68 € | | | |
 | P4. R5 | Añadir un gasto, cerrar el navegador y abrirlo | El gasto sigue ahí | | | |
@@ -241,16 +241,18 @@ Cada uno rellena sus filas **en su diapositiva**, no en este archivo: Mario en l
 | P8. R7 | WAVE en la pantalla Gastos, en modo claro y en oscuro | 0 errores, también de contraste | | | |
 | P9. R7 | WAVE en el formulario con errores visibles, en modo claro y en oscuro | 0 errores, también de contraste | | | |
 | P10. R8 | Escribir «Cena» y 12,50, elegir diciembre y pasar a inglés | Textos en inglés, 12.50, December y datos conservados | | | |
-| P11. R8 | Con un error visible, pasar a inglés; después, abrir la lista | Error traducido; el alquiler sale como €1,234.50 | | | |
-| P12. Usabilidad | Revisar la web con tres heurísticas | Ningún problema grave sin corregir | | | |
+| P11. R8 | Con un error visible, pasar a inglés; después, abrir la lista | Error traducido; el alquiler sale como €1,234.50 y December 1, 2026 | | | |
+| P12a. Heurística 1 | Añadir y borrar un gasto, y cambiar de pantalla | Siempre se sabe qué ha pasado y dónde se está | | | |
+| P12b. Heurística 3 | Cancelar el formulario, y deshacer un borrado y un restablecer | Se puede salir o volver atrás sin perder gastos | | | |
+| P12c. Heurística 9 | Provocar los errores de los cuatro campos | Cada mensaje dice qué pasa y cómo arreglarlo | | | |
 
-- **Heurísticas de Nielsen (Mario):** 1, visibilidad del estado; 3, control y libertad; 9, ayudar a reconocer y corregir errores. A cada problema se le pone una gravedad de 0 a 4.
+- **Heurísticas de Nielsen:** cada uno revisa la web por separado, unos 15 minutos, como pide el tema 8 (de 3 a 5 evaluadores). Mario junta los problemas. 1, visibilidad del estado; 3, control y libertad; 9, ayudar a reconocer y corregir errores. A cada problema se le pone una gravedad de 0 a 4.
 - **WAVE:** instalar la extensión desde wave.webaim.org/extension y activar en ella el acceso a archivos locales.
 - **Si algo falla:** captura, corrección y prueba repetida. El fallo se queda en la tabla.
 
 ## 7. Presentación y vídeo
 
-La presentación es un PowerPoint compartido en OneDrive. El vídeo dura unos 8 minutos.
+La presentación es un PowerPoint compartido en OneDrive. Tiene que contar los pasos que se han seguido de verdad en el diseño, el desarrollo y la evaluación. El vídeo dura unos 8 minutos.
 
 | Minuto | Habla | Qué explica | Se ve |
 |---|---|---|---|
@@ -266,9 +268,9 @@ La presentación es un PowerPoint compartido en OneDrive. El vídeo dura unos 8 
 | Hace | Diapositivas |
 |---|---|
 | Sergio | 1. Portada y problema · 2. Usuarios y contexto · 10. Idioma (P10 y P11) y conclusiones |
-| Mario | 3. Requisitos y tareas · 4. Bocetos a mano · 7. Capturas de la web en español e inglés · 8. Pruebas de tareas y heurísticas (P1–P6 y P12) |
+| Mario | 3. Requisitos y tareas · 4. Bocetos del grupo · 7. Capturas de la web en español e inglés · 8. Pruebas de tareas y heurísticas (P1–P6 y P12) |
 | Pablo | 5. Guía de estilo · 9. Accesibilidad (P7–P9) |
-| José María | 6. Desarrollo: GitHub, reparto y uso de la IA |
+| José María | 6. Pasos del desarrollo: qué se le dio a la IA, GitHub y reparto |
 
 La tabla de pruebas va con sus seis columnas. Si no se lee, se parte en dos diapositivas.
 
@@ -277,15 +279,15 @@ La tabla de pruebas va con sus seis columnas. Si no se lee, se parte en dos diap
 - **Sergio, inicio:** en un piso cada uno paga cosas distintas y nadie sabe quién debe a quién. Los perfiles de Lucía y Tom son ficticios.
 - **Mario, diseño:** ocho requisitos y tres tareas. En los bocetos, el menú no cambia de sitio y cada gasto va en su tarjeta, por proximidad y región común.
 - **Pablo, estilo:** pocos colores, sin combinar rojo y verde, contraste de más de 4,5:1 y ningún dato que dependa solo del color.
-- **José María, desarrollo:** una rama por issue (salvo la 5 y la 9, que fueron juntas), un responsable por archivo y todo revisado antes de llegar a `main`. La IA preparó una propuesta de diseño, que el grupo revisó, y ayudó a programar. Contar un fallo real que hubo que corregir: al guardar el formulario vacío, Concepto e Importe no se ponían en rojo; se vio al revisar la *pull request* #21.
+- **José María, desarrollo:** una rama por issue (salvo la 5 y la 9, que fueron juntas), un responsable por archivo y todo revisado antes de llegar a `main`. Contar los pasos en su orden real: la IA preparó una propuesta de diseño, el grupo la revisó, y con ese diseño (perfiles, contexto, requisitos, tareas, bocetos y guía de estilo) la IA ayudó a programar. Contar un fallo real que hubo que corregir: al guardar el formulario vacío, Concepto e Importe no se ponían en rojo; se vio al revisar la *pull request* #21.
 - **Sergio, cierre:** cuántas pruebas pasaron a la primera y qué se corrigió. Limitaciones: los datos se guardan en un solo navegador y no se ha probado con usuarios reales.
 
-**Grabación:** reunión de Teams con las cuatro cámaras encendidas; comparte pantalla quien habla. Se graba en ocho cortes, uno por fila. Si alguien no puede a esa hora, graba su parte antes, con cámara y pantalla.
+**Grabación:** reunión de Teams con las cuatro cámaras encendidas; comparte pantalla quien habla. Se graba en ocho cortes, uno por fila. Las pruebas se hacen en directo y sin cortes a la mitad. Si alguien no puede a esa hora, graba su parte antes, con cámara y pantalla.
 
 ## 8. Entrega (José María)
 
 - **Código:** un ZIP con `index.html`, `css` y `js`, abierto antes en otro ordenador.
-- **Presentación:** el PDF, con los cuatro nombres, el diseño, las capturas y la tabla de pruebas.
+- **Presentación:** el PDF, con los cuatro nombres, el diseño completo, las capturas y la tabla de pruebas.
 - **Vídeo:** menos de 10 minutos. Si es un enlace, se abre en una ventana de incógnito.
 
 ## Anexo. Textos
